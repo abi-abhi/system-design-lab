@@ -1,4 +1,3 @@
-
 # System Design Lab – Progress
 
 ## Project
@@ -36,8 +35,16 @@ Photo-sharing application for learning system design.
 | Protected photo upload endpoint | Complete |
 | Uploaded image serving | Complete |
 | Photo upload manual testing | Complete |
-| Photo feed | Not started |
-| Likes and comments | Not started |
+| Photo feed | Complete |
+| Newest-first photo ordering | Complete |
+| Photo feed manual testing | Complete |
+| Like MongoDB model | Complete |
+| Like photo endpoint | Complete |
+| Unlike photo endpoint | Complete |
+| Like count endpoint | Complete |
+| Duplicate like prevention | Complete |
+| Likes API manual testing | Complete |
+| Comments | Not started |
 | Frontend authentication and photo UI | Not started |
 | Automated API tests and seed data | Not started |
 | Docker setup | Not started |
