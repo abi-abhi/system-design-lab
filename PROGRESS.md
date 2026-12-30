@@ -1,3 +1,4 @@
+
 # System Design Lab – Progress
 
 ## Project
@@ -23,7 +24,12 @@ Photo-sharing application for learning system design.
 | Express health endpoint | Complete |
 | Backend Git commit and push | Complete |
 | Frontend setup with Vite | Complete |
-| Authentication | Not started |
+| User registration | Complete |
+| User login | Complete |
+| Password hashing with bcrypt | Complete |
+| JWT token generation | Complete |
+| JWT authentication middleware | Complete |
+| Authentication API testing | Complete |
 | Photo upload | Not started |
 | Photo feed | Not started |
 | Likes and comments | Not started |
