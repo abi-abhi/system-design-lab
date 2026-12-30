@@ -51,3 +51,23 @@ export async function uploadPhotoController(req, res) {
     });
   }
 }
+
+export async function getPhotosController(req, res) {
+  try {
+    const photos = await Photo.find()
+      .sort({ createdAt: -1 })
+      .populate('user', 'name')
+      .select('imageUrl caption user createdAt');
+
+    return res.status(200).json({
+      count: photos.length,
+      photos
+    });
+  } catch (error) {
+    console.error('Fetch photos error:', error.message);
+
+    return res.status(500).json({
+      message: 'Failed to fetch photos'
+    });
+  }
+}
