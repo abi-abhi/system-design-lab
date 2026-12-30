@@ -1,8 +1,11 @@
 import express from 'express';
 import mongoose from 'mongoose';
+
 import authRoutes from './routes/authRoutes.js';
 import photoRoutes from './routes/photoRoutes.js';
 import likeRoutes from './routes/likeRoutes.js';
+import commentRoutes from './routes/commentRoutes.js';
+
 import { protect } from './middleware/authMiddleware.js';
 import { UPLOAD_DIR } from './config/upload.js';
 
@@ -37,6 +40,9 @@ app.use('/api/photos', photoRoutes);
 
 // Like routes
 app.use('/api/likes', likeRoutes);
+
+// Comment routes
+app.use('/api/comments', commentRoutes);
 
 // Serve uploaded images
 app.use('/uploads', express.static(UPLOAD_DIR));
