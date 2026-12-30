@@ -1,3 +1,4 @@
+
 import mongoose from 'mongoose';
 import Photo from '../models/Photo.js';
 import Like from '../models/Like.js';
@@ -26,7 +27,6 @@ export async function likePhoto(req, res) {
         user: req.user.userId
       });
     } catch (error) {
-      // Duplicate likes are not allowed.
       if (error.code !== 11000) {
         throw error;
       }
@@ -113,9 +113,19 @@ export async function getLikeCount(req, res) {
       photo: photoId
     });
 
+    let liked = false;
+
+    if (req.user?.userId) {
+      liked = Boolean(await Like.exists({
+        photo: photoId,
+        user: req.user.userId
+      }));
+    }
+
     return res.status(200).json({
       photoId,
-      likeCount
+      likeCount,
+      liked
     });
   } catch (error) {
     console.error('Get like count error:', error.message);

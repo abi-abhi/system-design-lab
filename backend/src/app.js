@@ -1,5 +1,6 @@
 import express from 'express';
 import mongoose from 'mongoose';
+import cors from 'cors';
 
 import authRoutes from './routes/authRoutes.js';
 import photoRoutes from './routes/photoRoutes.js';
@@ -10,6 +11,11 @@ import { protect } from './middleware/authMiddleware.js';
 import { UPLOAD_DIR } from './config/upload.js';
 
 const app = express();
+
+// Allow requests from our React frontend.
+app.use(cors({
+  origin: 'http://localhost:5173'
+}));
 
 app.use(express.json());
 
