@@ -1,67 +1,133 @@
-# System Design Lab – Progress
+# System Design Lab — Progress
 
-## Project
-Photo-sharing application for learning system design.
+## Learning Goal
 
-## Environment
-- OS: Ubuntu
-- Node.js: v22.23.4
-- npm: 10.9.9
-- Database: MongoDB
-- Backend: Node.js + Express
-- Frontend: React + Vite
-- Containerization: Docker (not installed yet)
+Build system design knowledge from zero to a strong senior-engineer level through a 36-week roadmap, using a small photo-sharing application for practical exercises.
 
-## Application build progress
+## Study Schedule
 
-| Component | Status |
+- **Daily:** Monday–Friday, 1 hour per day
+- **Recall:** 5 minutes
+- **Theory:** 15 minutes
+- **Video:** 15 minutes
+- **Hands-on:** 20 minutes
+- **Wrap-up:** 5 minutes
+- **Weekends:** Rest
+- **Every Friday:** Design exercise
+- **Every 6 weeks:** Mock design review
+
+## Application Status
+
+**Status: Application setup complete.**
+
+The photo-sharing application has been built and its main functionality has been tested.
+
+### Technology Stack
+
+- Frontend: React 19 + Vite
+- Backend: Node.js 22 + Express 5
+- Database: MongoDB 8
+- Containerisation: Docker
+- Process management inside the container: Supervisor
+
+### Application Features Tested
+
+- User signup and login
+- Photo upload with caption
+- Photo feed, newest first
+- Likes
+- Comments
+
+### Docker Setup
+
+The application currently runs in **one Docker container**, as an intentional learning choice.
+
+The container runs three separate processes:
+
+1. MongoDB
+2. Node.js / Express backend
+3. React / Vite frontend
+
+Ports:
+
+| Service | Container port | Host port |
+|---|---:|---:|
+| Frontend | 5173 | 5173 |
+| Backend | 5000 | 5000 |
+| MongoDB | 27017 | 27018 |
+
+Additional setup:
+
+- Supervisor starts and manages the three processes.
+- Backend uses Node.js watch mode for development reloads.
+- Vite runs in development mode.
+- Source folders are bind-mounted for code changes.
+- MongoDB data is persisted in `docker/mongodb-data/`.
+- Uploaded photos are persisted in `backend/uploads/`.
+- Environment variables are loaded from `backend/.env`.
+- The `.env` file and persistent data directories are excluded from Git/Docker build context as appropriate.
+- The container runs in attached mode so service logs are visible in the terminal.
+- `Ctrl+C` stops the attached container.
+
+Useful Makefile commands:
+
+- `make build` — build the Docker image.
+- `make run` — run the container in attached mode.
+- `make stop` — stop the container.
+- `make logs` — view container logs.
+
+### Architecture Decision and Learning Note
+
+**Decision:** Keep the frontend, backend and database in one container for now.
+
+**Why:** The immediate goal is to learn system design by starting with a working, simple system and improving it step by step.
+
+**Trade-offs to investigate during the roadmap:**
+
+- All three processes share the same container resources.
+- A container-level failure can affect all three processes.
+- The services cannot be scaled or deployed independently.
+- The setup couples their lifecycle and deployment.
+
+Do not change this architecture prematurely. Use it as the starting point for future lessons about scaling, reliability, deployment and service boundaries.
+
+## Git Status
+
+- Docker setup commit: `1f560be Add single-container Docker setup`
+- GitHub push: **Not confirmed yet** — verify with `git status` and `git log` / remote repository.
+
+## Roadmap Progress
+
+| Phase | Status |
 |---|---|
-| GitHub repository | Complete |
-| Project folder structure | Complete |
-| Backend package setup | Complete |
-| MongoDB connection | Complete |
-| Express health endpoint | Complete |
-| Frontend setup with Vite | Complete |
-| User registration | Complete |
-| User login | Complete |
-| Password hashing with bcrypt | Complete |
-| JWT token generation | Complete |
-| JWT authentication middleware | Complete |
-| Authentication API manual testing | Complete |
-| Photo MongoDB model | Complete |
-| Photo upload with Multer | Complete |
-| Local disk image storage | Complete |
-| Image type and size validation | Complete |
-| Protected photo upload endpoint | Complete |
-| Uploaded image serving | Complete |
-| Photo upload manual testing | Complete |
-| Photo feed | Complete |
-| Newest-first photo ordering | Complete |
-| Photo feed manual testing | Complete |
-| Like MongoDB model | Complete |
-| Like photo endpoint | Complete |
-| Unlike photo endpoint | Complete |
-| Like count endpoint | Complete |
-| Duplicate like prevention | Complete |
-| Likes API manual testing | Complete |
-| Comments | Not started |
-| Frontend authentication and photo UI | Not started |
-| Automated API tests and seed data | Not started |
-| Docker setup | Not started |
-| README documentation | Not started |
+| Build and test the photo-sharing application | Complete |
+| Configure the single-container Docker environment | Complete |
+| Week 1 — First architecture | Not started |
+| Weeks 2–36 | Not started |
 
-## Learning progress
+## Current Learning Position
 
-- Roadmap: 36 weeks
-- Completed lessons: None
-- Current week: Not started
-- Next lesson: Week 1, Day 1 – Single server setup
+**Next lesson:** Week 1, Day 1 — Single Server Setup / Client–Server Architecture.
 
-## Notes
-- Images are initially stored on the server's local disk.
-- MongoDB stores image paths and photo metadata, not image files.
-- Current upload formats: JPEG, PNG and WebP.
-- Maximum image upload size: 5 MB.
-- Image content validation beyond MIME type is still pending.
-- Advanced scaling features will be introduced during later lessons.
-- All development is done manually on Ubuntu.
+The first lesson will explain the basic request path:
+
+`Browser (client) → Node.js / Express (server) → MongoDB (database)`
+
+The response travels back from the server to the browser.
+
+The application has already been tested, so the learning roadmap can now begin. Start with the two recall questions already prepared, then continue with the theory. Keep the lesson to one hour and teach one main concept at a time.
+
+## Learning Rules
+
+- Teach the concept first, independent of any programming language or framework.
+- Use simple English and define each new term the first time it appears.
+- Explain the problem, how it works, trade-offs, production failures, detection/fixes and real-world use.
+- Include a diagram for each main concept.
+- Give one practical task at a time, with clear verification steps.
+- Wait for my result or explanation before moving to the next step.
+- Do not overwhelm me or introduce advanced optimisations before the roadmap reaches them.
+- Use the photo-sharing application where relevant; otherwise use a small lab or paper-design exercise.
+- For videos, search first and provide the exact link, total duration and published chapter timestamps. Never guess timestamps.
+- On Mondays, check official documentation for relevant tool updates, version changes and deprecations.
+- At the end of each lesson, provide a commit message and the exact progress update to add here.
+- Check this file before each lesson and continue from the next unfinished day.
