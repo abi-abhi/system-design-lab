@@ -22,7 +22,7 @@ Photo-sharing application for learning system design.
 | MongoDB connection | Complete |
 | Express health endpoint | Complete |
 | Backend Git commit and push | Complete |
-| Frontend setup with Vite | Not started |
+| Frontend setup with Vite | Complete |
 | Authentication | Not started |
 | Photo upload | Not started |
 | Photo feed | Not started |
