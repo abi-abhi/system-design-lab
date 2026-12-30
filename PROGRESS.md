@@ -1,0 +1,44 @@
+# System Design Lab – Progress
+
+## Project
+Photo-sharing application for learning system design.
+
+## Environment
+- OS: Ubuntu
+- Node.js: v22.23.4
+- npm: 10.9.9
+- Database: MongoDB
+- Backend: Node.js + Express
+- Frontend: React + Vite
+- Containerization: Docker (not installed yet)
+
+## Application build progress
+
+| Component | Status |
+|---|---|
+| GitHub repository | Complete |
+| Project folder structure | Complete |
+| Backend package setup | Complete |
+| MongoDB connection | Complete |
+| Express health endpoint | Complete |
+| Backend Git commit and push | Complete |
+| Frontend setup with Vite | Not started |
+| Authentication | Not started |
+| Photo upload | Not started |
+| Photo feed | Not started |
+| Likes and comments | Not started |
+| API tests and seed data | Not started |
+| Docker setup | Not started |
+| README documentation | Not started |
+
+## Learning progress
+
+- Roadmap: 36 weeks
+- Completed lessons: None
+- Current week: Not started
+- Next lesson: Week 1, Day 1 – Single server setup
+
+## Notes
+- Images will initially be stored on the server's local disk.
+- Advanced scaling features will be introduced during later lessons.
+- All development is done manually on Ubuntu.
