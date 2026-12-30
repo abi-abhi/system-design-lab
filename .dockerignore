@@ -1,0 +1,12 @@
+.git
+.gitignore
+
+**/node_modules
+**/npm-debug.log
+
+backend/.env
+frontend/.env
+backend/uploads
+docker/mongodb-data
+
+**/dist

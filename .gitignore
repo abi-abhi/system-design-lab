@@ -16,3 +16,7 @@ backend/uploads/*
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# Docker persistent data
+docker/mongodb-data/
