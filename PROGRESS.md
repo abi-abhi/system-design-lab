@@ -94,7 +94,7 @@ Do not change this architecture prematurely. Use it as the starting point for fu
 ## Git Status
 
 - Docker setup commit: `1f560be Add single-container Docker setup`
-- GitHub push: **Not confirmed yet** — verify with `git status` and `git log` / remote repository.
+- Updated Day 1 learning progress: Pushed to GitHub, as confirmed by the user.
 
 ## Roadmap Progress
 
@@ -102,20 +102,48 @@ Do not change this architecture prematurely. Use it as the starting point for fu
 |---|---|
 | Build and test the photo-sharing application | Complete |
 | Configure the single-container Docker environment | Complete |
-| Week 1 — First architecture | Not started |
+| Week 1 — First architecture | In progress |
 | Weeks 2–36 | Not started |
+
+### Week 1 Lessons
+
+| Day | Topic | Status |
+|---|---|---|
+| Day 1 | Single Server Setup / Client–Server Architecture | Complete |
+| Day 2 | Databases | Not started |
+| Day 3 | Vertical and Horizontal Scaling | Not started |
+| Day 4 | Load Balancing | Not started |
+| Day 5 | Health Checks and Single Point of Failure | Not started |
+
+### Day 1 — Learning Notes
+
+- Understood the client-server request-response cycle.
+- Traced `GET /api/photos` from Express application to photo router, controller and MongoDB.
+- Understood how `Photo.find()` retrieves photo records.
+- Learned the difference between routes, controllers and middleware.
+- Added request logging middleware in `backend/src/app.js`.
+- Verified request logging using `curl` and Docker logs.
+- Understood why the backend sits between the frontend and database.
+- Learned the limitations of running all services in one container.
+- Understood Single Point of Failure (SPOF).
+- Understood that MongoDB retrieves database records while Node.js processes the result and sends the HTTP response.
+- Practised explaining client-server architecture using a notes application as a new example.
 
 ## Current Learning Position
 
-**Next lesson:** Week 1, Day 1 — Single Server Setup / Client–Server Architecture.
+**Next lesson:** Week 1, Day 2 — Databases.
 
-The first lesson will explain the basic request path:
+Day 1 completed: Single Server Setup / Client–Server Architecture.
 
-`Browser (client) → Node.js / Express (server) → MongoDB (database)`
+The next lesson will introduce:
 
-The response travels back from the server to the browser.
+- Why applications need databases.
+- How databases store and retrieve information.
+- How Node.js communicates with MongoDB.
+- The role of databases in an application.
+- Practical database concepts using the photo-sharing application.
 
-The application has already been tested, so the learning roadmap can now begin. Start with the two recall questions already prepared, then continue with the theory. Keep the lesson to one hour and teach one main concept at a time.
+Continue with two recall questions from Day 1 and follow the one-hour daily learning structure.
 
 ## Learning Rules
 
